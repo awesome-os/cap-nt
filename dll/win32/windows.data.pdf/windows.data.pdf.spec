@@ -1,1 +1,0 @@
-@ stdcall PdfCreateRenderer(ptr ptr)

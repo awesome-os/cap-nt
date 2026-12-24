@@ -1,5 +1,0 @@
-add_subdirectory(dllexport)
-add_subdirectory(guiconversion)
-add_subdirectory(handletable)
-add_subdirectory(spec2def)
-add_subdirectory(taskbarpinning)

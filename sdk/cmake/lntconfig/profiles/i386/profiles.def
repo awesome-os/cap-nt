@@ -1,9 +1,0 @@
-config PROFILE_I386
-    prompt "Target profile"
-    type choice
-    var LNTCONFIG_PROFILE
-    value generic "Generic i386"
-    default generic
-    depends ARCH=i386
-    help
-      Generic builds the standard PC target.

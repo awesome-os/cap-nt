@@ -1,5 +1,0 @@
-@ stdcall MappingDoAction(ptr long wstr)
-@ stdcall MappingFreePropertyBag(ptr)
-@ stdcall MappingFreeServices(ptr)
-@ stdcall MappingGetServices(ptr ptr ptr)
-@ stdcall MappingRecognizeText(ptr ptr long long ptr ptr)

@@ -1,1 +1,0 @@
-@ stdcall HalExtensionInitialize(ptr ptr)

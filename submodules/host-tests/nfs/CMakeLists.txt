@@ -1,1 +1,0 @@
-host_c_test(NAME nfs.create_ea_and_downcall SOURCE t_create_ea_and_downcall.c COMPONENT nfs41_driver)
