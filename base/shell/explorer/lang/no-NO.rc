@@ -1,0 +1,81 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Norwegian resource file
+ * TRANSLATOR:  Copyright 2008-2009 Lars Martin Hambro (LMH1) <lars_martin4@hotmail.com>
+ */
+
+LANGUAGE LANG_NORWEGIAN, SUBLANG_NEUTRAL
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Adjust Date/Time", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Ca&scade Windows", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Tile Windows &Horizontally", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Tile Windows V&ertically", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Show the Desktop", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Undo", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Oppgavebehandler", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Lås oppgavelinjen", ID_LOCKTASKBAR
+        MENUITEM "E&genskaper", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programmer", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Tom)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "F&avoritter", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Tom)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Dokumenter", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Tom)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Innstillinger", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Innstillinger", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Kontrollpanel", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Sikkerhet...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Nettverk tilkoblinger", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Skrivere og fakser", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Oppgavelinje og Startmeny", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "Sø&k", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Hjelp og støtte", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Kjør...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "S&ynkroniser", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Logg av %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "K&oble fra...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Lås datamaskin&en", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "Sl&å av...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Start"
+    IDS_STARTUP_ERROR "The system cannot start explorer because the registry is corrupted or unavailable."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Show Open Windows"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

@@ -1,0 +1,84 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Polish resource file
+ * TRANSLATORS: Copyright 2007 Olaf Siejka <caemyr@gmail.com>
+ *              Copyright 2009 Maciej Bialas <bjauy@o2.pl>
+ *              Copyright 2017 Marcin Mikołajczak <me@m4sk.in>
+ *              Copyright 2020-2025 Piotr Hetnarowicz <piotrhwz@gmail.com>
+ */
+
+LANGUAGE LANG_POLISH, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Ustaw datę/godzinę", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Okna &kaskadowo", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Okna sąsiadująco w pozio&mie", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Okna sąsiadująco w pio&nie", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Pokaż pulpit", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Cofnij", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Menedżer zadań", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Zablokuj pasek zadań", ID_LOCKTASKBAR
+        MENUITEM "&Właściwości", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programy", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Puste)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Ulubione", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Puste)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Dokumenty", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Puste)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "Us&tawienia", IDM_SETTINGS
+        BEGIN
+            MENUITEM "Us&tawienia", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "P&anel sterowania", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "Za&bezpieczenia...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "P&ołączenia sieciowe", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Drukarki i faksy", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "P&asek zadań i menu Start", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "Wy&szukaj", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "Po&moc i obsługa techniczna", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Uruchom...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "S&ynchronizuj", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Wyloguj %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Rozłącz...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Oddokuj &komputer", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Zamknij...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Start"
+    IDS_STARTUP_ERROR "System nie może uruchomić eksploratora, ponieważ rejestr jest niedostępny lub uszkodzony."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Pokaż otwarte okna"
+    IDS_TRAYWND_UNDO_CASCADE "&Cofnij kaskadowe ułożenie okien"
+    IDS_TRAYWND_UNDO_TILE "&Cofnij sąsiadujące ułożenie okien"
+    IDS_TRAYDESKBTN_TOOLTIP "Pokaż pulpit/okna"
+END

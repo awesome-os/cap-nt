@@ -1,0 +1,172 @@
+; PROJECT:     LiberNT AC'97 audio driver
+; LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+; PURPOSE:     Installs the driver of the AC'97 controllers in Intel chipsets
+; COPYRIGHT:   Copyright 2026 LiberNT
+
+[Version]
+Signature = "$Windows NT$"
+Class = MEDIA
+ClassGuid = {4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider = %LiberNT%
+DriverVer = 12/17/2026,10.0.26100.1
+PnPLockdown = 1
+
+[SourceDisksNames]
+1 = %Disk%
+
+[SourceDisksFiles]
+ac97.sys = 1
+
+[DestinationDirs]
+AC97.CopyList = 12
+
+[Manufacturer]
+%Intel% = AC97,NTamd64,NTx86
+
+[AC97.NTamd64]
+"Intel(R) 440MX AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_7195
+"Intel(R) 82801AA AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2415
+"Intel(R) 82801AB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2425
+"Intel(R) 82801BA AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2445
+"Intel(R) 82801CA AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2485
+"Intel(R) 82801DB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_24C5
+"Intel(R) 82801EB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_24D5
+"Intel(R) 82801FB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_266E
+"Intel(R) 82801GB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_27DE
+"Intel(R) 6300ESB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_25A6
+"Intel(R) 631xESB/632xESB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2698
+
+[AC97.NTx86]
+"Intel(R) 440MX AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_7195
+"Intel(R) 82801AA AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2415
+"Intel(R) 82801AB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2425
+"Intel(R) 82801BA AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2445
+"Intel(R) 82801CA AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2485
+"Intel(R) 82801DB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_24C5
+"Intel(R) 82801EB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_24D5
+"Intel(R) 82801FB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_266E
+"Intel(R) 82801GB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_27DE
+"Intel(R) 6300ESB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_25A6
+"Intel(R) 631xESB/632xESB AC'97 Audio Controller" = AC97_Device, PCI\VEN_8086&DEV_2698
+
+[AC97_Device]
+Include = ks.inf,wdmaudio.inf
+Needs = KS.Registration,WDMAUDIO.Registration
+CopyFiles = AC97.CopyList
+AddReg = AC97.AddReg, AC97.Names.AddReg
+; The codec of this board does not work with the driver
+ExcludeID = PCI\VEN_8086&DEV_2415&SUBSYS_536011D4&REV_00
+
+[AC97.CopyList]
+ac97.sys
+
+[AC97.AddReg]
+HKR,,Driver,,ac97.sys
+HKR,Drivers,SubClasses,,"wave,mixer"
+HKR,Drivers\wave\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\wave\wdmaud.drv,Description,,%AC97.DeviceDesc%
+HKR,Drivers\mixer\wdmaud.drv,Driver,,wdmaud.drv
+HKR,Drivers\mixer\wdmaud.drv,Description,,%AC97.DeviceDesc%
+; The driver plays two or four channels, and has one recording stream
+HKR,Settings,DisableMicIn,1,1
+HKR,Settings,DisableCenterLFE,1,1
+
+; What the nodes of the mixer are called
+[AC97.Names.AddReg]
+HKLM,%MediaCategories%\{0A8C1A87-42B0-11D2-95D2-00C04FB925D3},Name,,"Phone Volume"
+HKLM,%MediaCategories%\{0A8C1A87-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1A88-42B0-11D2-95D2-00C04FB925D3},Name,,"Phone Mute"
+HKLM,%MediaCategories%\{0A8C1A88-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1A91-42B0-11D2-95D2-00C04FB925D3},Name,,"Line In Mute"
+HKLM,%MediaCategories%\{0A8C1A91-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1A9B-42B0-11D2-95D2-00C04FB925D3},Name,,"Main Mix"
+HKLM,%MediaCategories%\{0A8C1A9B-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1A9E-42B0-11D2-95D2-00C04FB925D3},Name,,"Wave Out 3D Bypass"
+HKLM,%MediaCategories%\{0A8C1A9E-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{766DB5A4-6E94-11d2-9ADE-00C04F8EFB68},Name,,"3D Enable"
+HKLM,%MediaCategories%\{766DB5A4-6E94-11d2-9ADE-00C04F8EFB68},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1A9F-42B0-11D2-95D2-00C04FB925D3},Name,,"Beep Mix"
+HKLM,%MediaCategories%\{0A8C1A9F-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AA5-42B0-11D2-95D2-00C04FB925D3},Name,,"Headphone Volume"
+HKLM,%MediaCategories%\{0A8C1AA5-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AA6-42B0-11D2-95D2-00C04FB925D3},Name,,"Headphone Mute"
+HKLM,%MediaCategories%\{0A8C1AA6-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AA9-42B0-11D2-95D2-00C04FB925D3},Name,,"Mono Out Select"
+HKLM,%MediaCategories%\{0A8C1AA9-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AAE-42B0-11D2-95D2-00C04FB925D3},Name,,"Wave In Select"
+HKLM,%MediaCategories%\{0A8C1AAE-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AAF-42B0-11D2-95D2-00C04FB925D3},Name,,"Master Input Volume"
+HKLM,%MediaCategories%\{0A8C1AAF-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AB0-42B0-11D2-95D2-00C04FB925D3},Name,,"Master Input Mute"
+HKLM,%MediaCategories%\{0A8C1AB0-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AB2-42B0-11D2-95D2-00C04FB925D3},Name,,"Microphone Volume"
+HKLM,%MediaCategories%\{0A8C1AB2-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{0A8C1AB3-42B0-11D2-95D2-00C04FB925D3},Name,,"Microphone Mute"
+HKLM,%MediaCategories%\{0A8C1AB3-42B0-11D2-95D2-00C04FB925D3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{B3AD50B5-3849-4983-ADD7-25E6268F912D},Name,,"Simul Stereo"
+HKLM,%MediaCategories%\{B3AD50B5-3849-4983-ADD7-25E6268F912D},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{A4B68BA4-6958-4ab4-BB01-E23C6F027C88},Name,,"Surround Volume"
+HKLM,%MediaCategories%\{A4B68BA4-6958-4ab4-BB01-E23C6F027C88},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{22654FBC-AC8F-4224-B19F-D858D2E10BDD},Name,,"Surround Mute"
+HKLM,%MediaCategories%\{22654FBC-AC8F-4224-B19F-D858D2E10BDD},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{9B0F1946-ABD2-47a8-A778-BB86CDE1A167},Name,,"Center Volume"
+HKLM,%MediaCategories%\{9B0F1946-ABD2-47a8-A778-BB86CDE1A167},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{BEEF51ED-1041-43f8-9B96-5863D0A9342D},Name,,"Center Mute"
+HKLM,%MediaCategories%\{BEEF51ED-1041-43f8-9B96-5863D0A9342D},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{455FA6F2-21EC-4df4-B1E4-3155209797F3},Name,,"LFE Volume"
+HKLM,%MediaCategories%\{455FA6F2-21EC-4df4-B1E4-3155209797F3},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{4A4D9210-C780-4768-BFD2-525FDBF4FCB4},Name,,"LFE Mute"
+HKLM,%MediaCategories%\{4A4D9210-C780-4768-BFD2-525FDBF4FCB4},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{9F4801BD-F746-4c7a-8A9D-F6E99004CC98},Name,,"Front Volume"
+HKLM,%MediaCategories%\{9F4801BD-F746-4c7a-8A9D-F6E99004CC98},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{C8E03B2A-EBD9-4554-A750-8E4472750A5B},Name,,"Front Mute"
+HKLM,%MediaCategories%\{C8E03B2A-EBD9-4554-A750-8E4472750A5B},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{81FBB14B-1BEE-4bf5-92EE-FFC4F75F326D},Name,,"Surround"
+HKLM,%MediaCategories%\{81FBB14B-1BEE-4bf5-92EE-FFC4F75F326D},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{2D97372F-9CF6-4fd6-9E56-C68BACDF360D},Name,,"Center"
+HKLM,%MediaCategories%\{2D97372F-9CF6-4fd6-9E56-C68BACDF360D},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{B60C4274-3BFD-430b-8364-D947E7D304B1},Name,,"LFE"
+HKLM,%MediaCategories%\{B60C4274-3BFD-430b-8364-D947E7D304B1},Display,0x00000001,00,00,00,00
+HKLM,%MediaCategories%\{070395E2-BE7C-4b4d-B529-40CB9BFCF995},Name,,"Front"
+HKLM,%MediaCategories%\{070395E2-BE7C-4b4d-B529-40CB9BFCF995},Display,0x00000001,00,00,00,00
+
+[AC97_Device.Interfaces]
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "Wave", AC97.Wave.Interface
+AddInterface = {65E8773E-8F56-11D0-A3B9-00A0C9223196}, "Wave", AC97.Wave.Interface
+AddInterface = {65E8773D-8F56-11D0-A3B9-00A0C9223196}, "Wave", AC97.Wave.Interface
+AddInterface = {EB115FFC-10C8-4964-831D-6DCB02E6F23F}, "Wave", AC97.Wave.Interface
+AddInterface = {6994AD04-93EF-11D0-A3CC-00A0C9223196}, "Topology", AC97.Topology.Interface
+AddInterface = {DDA54A40-1E4C-11D1-A050-405705C10000}, "Topology", AC97.Topology.Interface
+
+[AC97.Wave.Interface]
+AddReg = AC97.Wave.AddReg
+
+[AC97.Wave.AddReg]
+HKR,,CLSID,,%Proxy%
+HKR,,FriendlyName,,"AC'97 Audio"
+
+[AC97.Topology.Interface]
+AddReg = AC97.Topology.AddReg
+
+[AC97.Topology.AddReg]
+HKR,,CLSID,,%Proxy%
+HKR,,FriendlyName,,"AC'97 Audio mixer"
+
+[AC97_Device.Services]
+AddService = ac97, 0x00000002, AC97.Service
+
+[AC97.Service]
+DisplayName = %AC97.ServiceDesc%
+ServiceType = 1
+StartType = 3
+ErrorControl = 1
+ServiceBinary = %12%\ac97.sys
+
+[Strings]
+LiberNT = "LiberNT"
+Intel = "Intel"
+Disk = "LiberNT Installation Media"
+AC97.DeviceDesc = "AC'97 Audio Controller"
+AC97.ServiceDesc = "AC'97 Audio Driver"
+Proxy = "{17CCA71B-ECD7-11D0-B908-00A0C9223196}"
+MediaCategories = "SYSTEM\CurrentControlSet\Control\MediaCategories"

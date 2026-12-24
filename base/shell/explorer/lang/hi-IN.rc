@@ -1,0 +1,81 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Hindi (India) resource file
+ * TRANSLATOR:  Copyright 2018 Arnav Bhatt <arnavbhatt288@gmail.com>
+ */
+
+LANGUAGE LANG_HINDI, SUBLANG_HINDI_INDIA
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&तारीख/समय समायोजित करें", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "&केस्केड विंडो", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "टाइल विंडो &हॉरिज़ॉन्टली", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "टाइल विंडो  &वर्टिकली", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&डेस्कटॉप दिखाओ", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&पूर्ववत करें", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "&कार्य प्रबंधक", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&टास्कबार को लॉक करें", ID_LOCKTASKBAR
+        MENUITEM "&गुण", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&प्रोग्रामो", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&पसंदीदा", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(खाली)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&डॉक्यूमॅन्ट", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(खाली)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&सेटिंग्स", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&सेटिंग्स", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&कंट्रोल पैनल", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&सुरक्षा...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&नेटवर्क कनेक्शन", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&प्रिंटर और फैक्स", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&टास्कबार और प्रारंभ मेन्यू", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&ढूंढे", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&सहायता और समर्थन", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&रन...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "&सिंक्रनाइज़", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&लॉग ऑफ %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "&डिस्कनेक्ट...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "कंप्यूटर अनडॉक करें", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&बंद करें...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "स्टार्ट"
+    IDS_STARTUP_ERROR "सिस्टम एक्सप्लोरर शुरू नहीं कर सकता क्योंकि रजिस्ट्री अनुपयोगी या अनुपलब्ध है।"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "खुले हुऐ विंडोज &दिखाएं"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

@@ -1,0 +1,85 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Spanish (Spain) resource file
+ * TRANSLATORS: Copyright 2007 Marc Piulachs <marc.piulachs@codexchange.net>
+ *              Copyright 2009 Gabriel Ilardi <gabrielilardi@hotmail.it>
+ *              Copyright 2014 Ismael Ferreras Morezuelas <swyterzone+ros@gmail.com>
+ *              Copyright 2018 Julio Carchi Ruiz <contacto@julcar.info.tm>
+ *              Copyright 2020 Julen Urizar Compains <julenuri@hotmail.com>
+ */
+
+LANGUAGE LANG_SPANISH, SUBLANG_NEUTRAL
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Ajustar hora y fecha", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Ventanas en ca&scada", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Ventanas en mosaico &horizontal", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Ventanas en mosaico &vertical", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Mostrar escritorio", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Deshacer", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Administrador de tareas", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Bloquear la barra de tareas", ID_LOCKTASKBAR
+        MENUITEM "P&ropiedades", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programas", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Vacío)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "F&avoritos", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Vacío)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Documentos", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Vacío)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Configuración", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Configuración", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Panel de control", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Seguridad...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Conexiones de red", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Impresoras y faxes", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Barra de tareas y menú Inicio", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Buscar", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Ayuda y soporte técnico", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Ejecutar...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "S&incronizar", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Cerrar sesión de %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "D&esconectar...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "De&sacoplar equipo", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "A&pagar equipo...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Inicio"
+    IDS_STARTUP_ERROR "El sistema no ha podido iniciar el explorador porque el Registro se ha corrompido o no está disponible."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Mostrar ventanas abiertas"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

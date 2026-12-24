@@ -1,0 +1,68 @@
+/*
+ * PROJECT:     ReactOS msgina.dll
+ * LICENSE:     GPL-2.0-or-later (https://spdx.org/licenses/GPL-2.0-or-later)
+ * PURPOSE:     Chinese (Simplified) resource file
+ * TRANSLATORS: Copyright 2015 Henry Tang Ih <henrytang2@hotmail.com>
+ *              Copyright 2018 Luke Luo <njlyf2011@hotmail.com>
+ *              Copyright 2021 Wu Haotian <rigoligo03@gmail.com>
+ */
+
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+STRINGTABLE
+BEGIN
+    IDS_LOGGEDOUTSAS "欢迎！"
+    IDS_PRESSCTRLALTDELETE "按 Control+Alt+Delete 登录。"
+    IDS_ASKFORUSER "用户名称："
+    IDS_ASKFORPASSWORD "密码："
+END
+
+/* Shutdown Dialog Strings */
+STRINGTABLE
+BEGIN
+    IDS_SHUTDOWN_SHUTDOWN "关机"
+    IDS_SHUTDOWN_RESTART "重启"
+    IDS_SHUTDOWN_SLEEP "睡眠"
+    IDS_SHUTDOWN_HIBERNATE "休眠"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_LOGONUI_HINT_SIGNIN "按任意键或单击以登录"
+    IDS_LOGONUI_HINT_UNLOCK "按任意键或单击以解锁"
+    IDS_LOGONUI_HINT_CAD_SIGNIN "按 Ctrl+Alt+Delete 登录"
+    IDS_LOGONUI_HINT_CAD_UNLOCK "按 Ctrl+Alt+Delete 解锁"
+    IDS_LOGONUI_USERNAME "用户名"
+    IDS_LOGONUI_PASSWORD "密码"
+    IDS_LOGONUI_OTHER_USER "其他用户"
+    IDS_LOGONUI_WELCOME "欢迎"
+    IDS_LOGONUI_CAPSLOCK "大写锁定已开启"
+    IDS_LOGONUI_WRONG_PASSWORD "用户名或密码不正确。请重试。"
+    IDS_LOGONUI_DISABLED "此账户已被禁用。"
+    IDS_LOGONUI_LOCKED_OUT "此账户已被锁定。请稍后重试或联系管理员。"
+    IDS_LOGONUI_ACCOUNT_EXPIRED "此账户已过期。"
+    IDS_LOGONUI_LOGON_HOURS "此账户无法在此时间段登录。"
+    IDS_LOGONUI_WORKSTATION "此账户无法在此设备上登录。"
+    IDS_LOGONUI_RESTRICTION "此账户当前无法登录。"
+    IDS_LOGONUI_FAILED "登录失败。请重试。"
+    IDS_LOGONUI_PASSWORD_EXPIRED "你的密码已过期。请选择新密码以继续。"
+    IDS_LOGONUI_PASSWORD_MUST_CHANGE "首次登录前请先选择新密码。"
+    IDS_LOGONUI_UNLOCK_OTHER "只有 %s 或管理员可以解锁此设备。"
+    IDS_LOGONUI_LOCK "锁定"
+    IDS_LOGONUI_SIGN_OUT "注销"
+    IDS_LOGONUI_CHANGE_PASSWORD "更改密码"
+    IDS_LOGONUI_TASK_MANAGER "任务管理器"
+    IDS_LOGONUI_CANCEL "取消"
+    IDS_LOGONUI_OLD_PASSWORD "旧密码"
+    IDS_LOGONUI_NEW_PASSWORD "新密码"
+    IDS_LOGONUI_CONFIRM_PASSWORD "确认密码"
+    IDS_LOGONUI_MISMATCH "密码不匹配。"
+    IDS_LOGONUI_CHANGE_FAILED "无法更改密码。请检查旧密码并重试。"
+    IDS_LOGONUI_PASSWORD_RULES "新密码不符合密码要求。"
+    IDS_LOGONUI_OK "确定"
+    IDS_LOGONUI_CHANGED "你的密码已更改。"
+    IDS_LOGONUI_EMERGENCY_TITLE "紧急重启"
+    IDS_LOGONUI_EMERGENCY_TEXT "选择“确定”立即重启。任何未保存的内容都将丢失。请仅将此作为最后手段使用。"
+    IDS_LOGONUI_SIGN_IN "登录"
+    IDS_LOGONUI_DATE_FORMAT "dddd, MMMM d"
+END

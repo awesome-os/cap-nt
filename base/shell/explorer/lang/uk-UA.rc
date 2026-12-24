@@ -1,0 +1,85 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Ukrainian resource file
+ * TRANSLATORS: Copyright 2007 Artem Reznikov <temarez@yandex.ru>
+ *              Copyright 2010 Sakara Yevhen <eresid@gmail.com>
+ *              Copyright 2010-2011 Igor Paliychuk <mansonigor@gmail.com>
+ *              Copyright 2015 Yaroslav Fedoryako <yaroslav.fedoryako@gmail.com>
+ *              Copyright 2019 Yaroslav Kibysh <yanet.prod@gmail.com>
+ */
+
+LANGUAGE LANG_UKRAINIAN, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Налаштування дати та часу", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Вікна &каскадом", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Вікна &горизонтально", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Вікна &вертикально", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Показати робочий стіл", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Скасувати", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "&Диспетчер завдань", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Закріпити панель завдань", ID_LOCKTASKBAR
+        MENUITEM "В&ластивості", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Програми", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(пусто)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Обране", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(пусто)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "До&кументи", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(пусто)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "Н&алаштування", IDM_SETTINGS
+        BEGIN
+            MENUITEM "Н&алаштування", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "П&анель керування", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Безпека...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Мережні підключення", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "Пр&интери й факси", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "Панель &завдань і меню ""Пуск""", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "З&найти", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Довідка та підтримка", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Виконати...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "Син&хронізація", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "Завер&шення сеансу %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "В&имкнення...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Заблокування комп'&ютера", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Завершення роботи...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Пуск"
+    IDS_STARTUP_ERROR "Система не може запустити Провідник, оскільки реєстр пошкоджений або відсутній."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Показати відкриті вікна"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

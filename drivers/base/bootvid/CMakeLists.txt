@@ -1,0 +1,57 @@
+function(add_bootvid _target _configfile)
+    cmake_parse_arguments(_bviddata "" "" "SOURCES" ${ARGN})
+
+    # Handle the spec file for the dll name
+    spec2def(${_target}.dll bootvid.spec ADD_IMPORTLIB)
+
+    # Set default values for the version resource file
+    set(REACTOS_STR_INTERNAL_NAME "$<TARGET_NAME:${_target}>")
+    set(REACTOS_STR_ORIGINAL_FILENAME "$<TARGET_FILE_NAME:${_target}>")
+
+    # Include the per-target definitions (COMPILE_DEFINITIONS, MODULE_HEADER, and SOURCE)
+    include(${_configfile})
+    list(APPEND SOURCE ${_bviddata_SOURCES})
+
+    # Manage the module-specific header for precomp.h
+    if(MODULE_HEADER)
+        #get_filename_component(MODULE_HEADER "${MODULE_HEADER}" ABSOLUTE)
+        file(RELATIVE_PATH MODULE_HEADER "${CMAKE_CURRENT_SOURCE_DIR}" "${MODULE_HEADER}")
+        #string(REPLACE "\\" "/" MODULE_HEADER "${MODULE_HEADER}")
+        file(TO_CMAKE_PATH "${MODULE_HEADER}" MODULE_HEADER)
+        list(APPEND COMPILE_DEFINITIONS "MODULE_HEADER=\"${MODULE_HEADER}\"")
+    endif()
+
+    # Add the common sources
+    list(APPEND SOURCE common.c console.c fontdata.c precomp.h)
+
+    # Generate the per-target version resource file in two passes:
+    # 1. Configure-time generation to replace the values with generator expressions;
+    # 2. Generation-time by overwriting the file with the resolved expressions.
+    configure_file(bootvid.rc ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc)
+    file(GENERATE OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc
+                   INPUT ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc) # TARGET ${_target}
+
+    # Create the actual target
+    add_library(${_target} MODULE
+        ${SOURCE}
+        ${CMAKE_CURRENT_BINARY_DIR}/${_target}.rc
+        ${CMAKE_CURRENT_BINARY_DIR}/${_target}.def)
+    add_pch(${_target} precomp.h "")
+    target_compile_definitions(${_target} PRIVATE ${COMPILE_DEFINITIONS})
+    if(BOOTVID_LIBRARIES)
+        target_link_libraries(${_target} ${BOOTVID_LIBRARIES})
+    endif()
+
+    set_module_type(${_target} kerneldll ENTRYPOINT 0)
+    add_importlibs(${_target} ntoskrnl hal)
+    add_dependencies(${_target} psdk)
+
+    add_cd_file(TARGET ${_target} DESTINATION reactos/system32 NO_CAB FOR all)
+endfunction()
+
+if((ARCH STREQUAL "i386") OR (ARCH STREQUAL "amd64"))
+    add_bootvid(bootvid i386/pc/vgabvid.cmake)
+else()
+    add_bootvid(bootvid framebuf/lfbbvid.cmake)
+endif()
+add_bootvid(lfbbvid framebuf/lfbbvid.cmake)

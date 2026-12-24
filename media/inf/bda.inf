@@ -1,0 +1,68 @@
+; BDA.INF
+;
+; What the installation files of broadcast receivers include: the filter categories, the name of the transport stream, and the support library
+
+[Version]
+Signature   = "$Windows NT$"
+LayoutFile  = layout.inf
+Class       = MEDIA
+ClassGUID   = {4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider    = %LiberNT%
+DriverVer   = 12/17/2026,10.0.26100.1
+PnPLockdown = 1
+
+[DestinationDirs]
+BDA.Files = 12
+
+[DefaultInstall]
+Include   = ks.inf
+Needs     = KS.Registration
+CopyFiles = BDA.Files
+AddReg    = BDA.AddReg
+
+[DefaultInstall.NT]
+Include   = ks.inf
+Needs     = KS.Registration
+CopyFiles = BDA.Files
+AddReg    = BDA.AddReg
+
+[BDA.Registration]
+AddReg = BDA.AddReg
+
+[BDA.Installation]
+CopyFiles = BDA.Files
+AddReg    = BDA.AddReg
+
+[BDA.Installation.NT]
+CopyFiles = BDA.Files
+AddReg    = BDA.AddReg
+
+[BDA.Files]
+bdasup.sys
+
+[BDA.AddReg]
+HKCR, %Categories%\%Tuner%,,, %Tuner.Name%
+HKCR, %Categories%\%Tuner%, FriendlyName,, %Tuner.Name%
+HKCR, %Categories%\%Tuner%, CLSID,, %Tuner%
+HKCR, %Categories%\%Component%,,, %Component.Name%
+HKCR, %Categories%\%Component%, FriendlyName,, %Component.Name%
+HKCR, %Categories%\%Component%, CLSID,, %Component%
+HKCR, %Categories%\%Component%, Merit, 0x00000001, 00,00,60,00
+HKCR, %Categories%\%Renderer%,,, %Renderer.Name%
+HKCR, %Categories%\%Renderer%, FriendlyName,, %Renderer.Name%
+HKCR, %Categories%\%Renderer%, CLSID,, %Renderer%
+HKLM, %Pins%\%Transport%, Name,, %Transport.Name%
+HKLM, %Pins%\%Transport%, Display, 0x00000001, 00,00,00,00
+
+[Strings]
+LiberNT = "LiberNT Project"
+Categories = "CLSID\{DA4E3DA0-D07D-11D0-BD50-00A0C911CE86}\Instance"
+Pins = "SYSTEM\CurrentControlSet\Control\MediaCategories"
+Tuner = "{71985F48-1CA1-11D3-9CC8-00C04F7971E0}"
+Component = "{FD0A5AF4-B41D-11D2-9C95-00C04F7971E0}"
+Renderer = "{71985F4A-1CA1-11D3-9CC8-00C04F7971E0}"
+Transport = "{78216A81-CFA8-493E-9711-36A61C08BD9D}"
+Tuner.Name = "BDA Source Filters"
+Component.Name = "BDA Receiver Components"
+Renderer.Name = "BDA Rendering Filters"
+Transport.Name = "MPEG2 Transport"

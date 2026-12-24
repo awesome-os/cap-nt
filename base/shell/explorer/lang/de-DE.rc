@@ -1,0 +1,85 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     German resource file
+ * TRANSLATORS: Copyright 2007 Daniel Reimer <reimer.daniel@freenet.de>
+ *              Copyright 2008 Fabian Maurer <dark_shadow@gmx.at>
+ *              Copyright 2010 Sven Knurr (tux.) <forenkrams@tuxproject.de>
+ *              Copyright 2016 Joachim Henze <joachim.henze@reactos.org>
+ *              Copyright 2018 Robert Naumann <gonzomdx@gmail.com>
+ */
+
+LANGUAGE LANG_GERMAN, SUBLANG_NEUTRAL
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Datum- und Uhrzeiteinstellungen", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Überlappend", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Fenster &horizontal anordnen", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Fenster v&ertikal anordnen", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "De&sktop anzeigen", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "Rückgängig", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Taskmanager", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "Taskbar fi&xieren", ID_LOCKTASKBAR
+        MENUITEM "E&igenschaften", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programme", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Leer)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Favoriten", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Leer)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Dokumente", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Leer)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Einstellungen", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Einstellungen", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "S&ystemsteuerung", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Sicherheit...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Netzwerkverbindungen", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Drucker und Faxgeräte", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Taskleiste und Startmenü", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Suche", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Hilfe und Support", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "A&usführen...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "S&ynchronisieren", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "%s Ab&melden...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "T&rennen...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Comput&er abdocken", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "He&runterfahren...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Start"
+    IDS_STARTUP_ERROR "Das System kann den Explorer nicht starten, weil die Registrierung nicht verfügbar bzw. fehlerhaft ist."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Show Open Windows"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

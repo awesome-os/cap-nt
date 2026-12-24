@@ -1,0 +1,83 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Turkish resource file
+ * TRANSLATORS: Copyright 2013-2015 Erdem Ersoy (eersoy93) <erdemersoy@erdemersoy.net>
+ *              Copyright 2021 Süleyman Poyraz <zaryob.dev@gmail.com>
+ *              Copyright 2024-2025 Ethem Çılgın (snapzenic) <ethemc606@gmail.com>
+ */
+
+LANGUAGE LANG_TURKISH, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Zamanı ayarla", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "&Pencereleri basamakla", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "P&encereleri yan yana göster", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Pe&ncereleri üst üste göster", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Masaüstünü Göster", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Geri Al", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "&Görev Yöneticisi", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "G&örev çubuğunu kilitle", ID_LOCKTASKBAR
+        MENUITEM "&Özellikler", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programlar", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Boş)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Yer İmleri", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Boş)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Belgeler", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Boş)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Ayarlar", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Ayarlar", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Denetim Masası", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Güvenlik...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Ağ Bağlantıları", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Yazıcılar ve Faks Cihazları", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "G&örev Çubuğu ve Başlat Menüsü", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "A&ra", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "Yar&dım ve Destek", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Çalıştır...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "&Senkronize et", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Oturumu Kapat: %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "Ba&ğlantıyı Kes...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "B&ilgisayarı Ayır", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Kapat...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Başlat"
+    IDS_STARTUP_ERROR "Sistem, kayıt defterinin, bozuk ya da kaybolmuş olmasından dolayı gezgini başlatamadı."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Açık Pencereleri Göster"
+    IDS_TRAYWND_UNDO_CASCADE "&Kademeyi Geri Al"
+    IDS_TRAYWND_UNDO_TILE "&Döşemeyi Geri Al"
+    IDS_TRAYDESKBTN_TOOLTIP "Masaüstünü/Pencereleri Göster"
+END

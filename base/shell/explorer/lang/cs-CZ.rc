@@ -1,0 +1,82 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Czech resource file
+ * TRANSLATORS: Copyright 2008-2015 Radek Liška (Black_Fox) <radekliska@gmail.com>
+ *              Copyright 2024 Václav Zouzalík (Venca24) <vaclav.zouzalik@seznam.cz>
+ */
+
+LANGUAGE LANG_CZECH, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "Změnit &datum a čas", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Okna na &sebe", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Zobrazit okna &vedle sebe", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Zobrazit okna &nad sebou", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "Zobrazit &plochu", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Zpět", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Sp&rávce úloh", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "Uzamknout &hlavní panel", ID_LOCKTASKBAR
+        MENUITEM "Vl&astnosti", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programy", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Prázdné)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Oblíbené", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Prázdné)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Dokumenty", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Prázdné)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Nastavení", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Nastavení", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Ovládací panely", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Zabezpečení...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Síťová připojení", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Tiskárny a faxy", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Hlavní panel a nabídka Start", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Hledat", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "Nápověd&a a odborná pomoc", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Spustit...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "S&ynchronizovat", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "Odh&lásit %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "Odpoj&it...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Odpo&jit počítač z doku", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Vypnout...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Start"
+    IDS_STARTUP_ERROR "Systém nemohl spustit proces Explorer, protože registry jsou poškozené nebo nedostupné."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Show Open Windows"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

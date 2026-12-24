@@ -1,0 +1,115 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Russian resource file
+ * TRANSLATORS: Copyright 2007-2016 Dmitry Chapyshev (Lentin) <lentind@yandex.ru>
+ *              Copyright 2009 Igor Koshpaev <tower@reactos.org>
+ *              Copyright 2011 Igor Paliychuk <mansonigor@gmail.com>
+ *              Copyright 2014 Alexey Gorgurov <leha-bot@ya.ru>
+ *              Copyright 2016 Sergey Stopkin <stopkin.sergey@gmail.com>
+ */
+
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Настройка даты и времени", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Расположить окна &каскадом", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Расположить окна по &горизонтали", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Расположить окна по &вертикали", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "Показать &рабочий стол", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Отменить", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Д&испетчер задач", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Закрепить панель задач", ID_LOCKTASKBAR
+        MENUITEM "Сво&йства", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Программы", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(пусто)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Избранное", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(пусто)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Документы", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(пусто)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "Н&астройка", IDM_SETTINGS
+        BEGIN
+            MENUITEM "Н&астройка", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "П&анель управления", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Безопасность...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "С&етевые подключения", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "Пр&интеры и факсы", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "Панель &задач и меню ""Пуск""", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "П&оиск", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "Сп&равка и поддержка", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Выполнить...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "Синхрониза&ция", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "Завер&шение сеанса %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "Отклю&чение...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Блокировать комп&ьютер", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "В&ыключить компьютер...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Пуск"
+    IDS_STARTUP_ERROR "Система не может запустить Проводник, потому что данные реестра повреждены или недоступны."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Показать окна"
+    IDS_TRAYWND_UNDO_CASCADE "&Отменить Каскадом"
+    IDS_TRAYWND_UNDO_TILE "&Отменить Окна рядом"
+    IDS_TRAYDESKBTN_TOOLTIP "Показать Рабочий Стол/Окна"
+    IDS_TRAYCHEVRON_TOOLTIP "Показать скрытые иконки"
+    IDS_TRAYCLOCK_NEWNOTIFICATION "%u новое уведомление"
+    IDS_TRAYCLOCK_NEWNOTIFICATIONS "%u новых уведомлений"
+    IDS_TRAYQUICKSETTINGS_TOOLTIP "Быстрые настройки"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_SM2_SHUTDOWN "Выключить"
+    IDS_SM2_RESTART "Перезагрузить"
+    IDS_SM2_LOGOFF "Выйти"
+    IDS_SM2_LOCK "Заблокировать"
+    IDS_SM2_SLEEP "Сон"
+    IDS_SM2_HIBERNATE "Гибернация"
+    IDS_SM2_ERROR "Операция не может быть завершена (ошибка %lu)."
+    IDS_SM2_DOCUMENTS "Мои документы"
+    IDS_SM2_PICTURES "Рисунки"
+    IDS_SM2_MUSIC "Музыка"
+    IDS_SM2_GAMES "Игры"
+    IDS_SM2_COMPUTER "Мой компьютер"
+    IDS_SM2_SETTINGS "Параметры"
+    IDS_SM2_DEVICES "Устройства"
+    IDS_SM2_ASSIST "Сетевая помощь"
+    IDS_SM2_ALLPROGRAMS "Все программы"
+    IDS_SM2_BACK "Назад"
+    IDS_SM2_NOMATCH "По вашему запросу ничего не найдено."
+    IDS_SM2_RENAME "Переименовать"
+    IDS_SM2_RENAME_FAILED "Не удалось переименовать элемент."
+    IDS_SM2_REMOVE "Удалить из этого списка"
+    IDS_SM2_SEARCH "Поиск программ и файлов"
+END

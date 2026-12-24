@@ -1,0 +1,81 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Estonian resource file
+ * TRANSLATOR:  Copyright 2018 Joann Mõndresku <joannmondresku@gmail.com>
+ */
+
+LANGUAGE LANG_ESTONIAN, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Sea kuupäeva/kellaaeg", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Vi&rnasta aknaid", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Tee aknad &horisontaalpaanideks", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Tee aknad v&ertikaalpaanideks", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Kuva töölaud", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Võta tagasi", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "&Tegumihaldur", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Lukusta tegumiriba", ID_LOCKTASKBAR
+        MENUITEM "&Atribuudid", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programmid", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Lemmikud", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Dokumendid", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Seaded", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Seaded", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Juhtpaneel", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Turvalisus...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Võrguühendused", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Printerid ja Faks", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Tegumiriba ja Menüü Start", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Otsi", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Abi ja Tugi", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Käivita...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "S&ünkrooni", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Logi %s välja...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "Ka&tkesta ühendus...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Dokki a&rvuti lahti", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "Lülita väl&ja...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Start"
+    IDS_STARTUP_ERROR "Süsteem ei suuda explorer'it käivitada, sest register on kas korrupteerinud või ei ole saadaval."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Show Open Windows"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

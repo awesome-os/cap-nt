@@ -1,0 +1,81 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Hungarian resource file
+ * TRANSLATOR:  Copyright 2020 Tibor Lajos Füzi <tibor.fuzi@gmail.com>
+ */
+
+LANGUAGE LANG_HUNGARIAN, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Dátum/idő beállítása", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Ablakok &lépcsőzetes elrendezése", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Ablakok &vízszintes mozaik elrendezése", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Ablakok &függőleges mozaik elrendezése", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Asztal megjelenítése", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Visszavonás", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "F&eladatkezelő", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "A tálca &zárolása", ID_LOCKTASKBAR
+        MENUITEM "&Tulajdonságok", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Programok", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Kedvencek", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Dokumentumok", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Empty)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Beállítások", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Beállítások", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Vezérlőpult", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Biztonság...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Hálózati kapcsolatok", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Nyomtatók és faxok", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Tálca és Start Menü", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Keresés", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Súgó és támogatás", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Futtatás...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "&Szinkronizálás", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Kijelentkezés - %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "Szé&tkapcsolódás...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Dokkolóról leválasztás", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Leállítás...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Start"
+    IDS_STARTUP_ERROR "A rendszer nem tudja elindítani az explorert, mert a regisztrációs adatbázis megsérült vagy nem elérhető."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Megnyitott ablakok megjelenítése"
+    IDS_TRAYWND_UNDO_CASCADE "Lépcsőzetes elre&ndezés visszavonása"
+    IDS_TRAYWND_UNDO_TILE "Mozaik elre&ndezés visszavonása"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

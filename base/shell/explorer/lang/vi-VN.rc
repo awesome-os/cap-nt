@@ -1,0 +1,81 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Vietnamese resource file
+ * TRANSLATOR:  Copyright 2026 Nguyen Duc Thinh <ducthinh100812@gmail.com>
+ */
+
+LANGUAGE LANG_VIETNAMESE, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "Điều &chỉnh Ngày/Giờ", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Sắp xếp cửa sổ dạng &thác nước", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Sắp xếp cửa sổ theo chiều &ngang", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Sắp xếp cửa sổ theo chiều &dọc", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "Hiển thị &màn hình nền", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Hoàn tác", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Trình quản lý &tác vụ", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Khóa thanh tác vụ", ID_LOCKTASKBAR
+        MENUITEM "T&huộc tính", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Chương trình", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Trống)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Yêu thích", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Trống)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Tài liệu", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Trống)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Cài đặt", IDM_SETTINGS
+        BEGIN
+            MENUITEM "&Cài đặt", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Bảng điều khiển", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Bảo mật...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "Kết nối &mạng", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "Máy &in và Máy Fax", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "Thanh tác vụ và &Trình đơn Start", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Tìm kiếm", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "Trợ giúp và &Hỗ trợ", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Chạy...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "Đồng &bộ hóa", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "Đăng &xuất %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Ngắt kết nối...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "Tháo &máy tính", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "Tắ&t máy...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Bắt đầu"
+    IDS_STARTUP_ERROR "Hệ thống không thể khởi động explorer vì sổ đăng ký (registry) bị hỏng hoặc không khả dụng."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Hiện các cửa sổ đang mở"
+    IDS_TRAYWND_UNDO_CASCADE "&Hoàn tác sắp xếp thác nước"
+    IDS_TRAYWND_UNDO_TILE "&Hoàn tác sắp xếp ô cờ"
+    IDS_TRAYDESKBTN_TOOLTIP "Hiện Màn hình nền/Cửa sổ"
+END

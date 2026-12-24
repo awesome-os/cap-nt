@@ -1,0 +1,176 @@
+/*
+ * Regedit resources
+ *
+ * Copyright 2002 Robert Dickenson
+ * LICENSE: LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ */
+
+#include <windef.h>
+#include <winuser.rh>
+#include <commctrl.h>
+
+#include "resource.h"
+
+#define REACTOS_STR_FILE_DESCRIPTION  "LiberNT Registry Explorer"
+#define REACTOS_STR_INTERNAL_NAME     "regedit"
+#define REACTOS_STR_ORIGINAL_FILENAME "regedit.exe"
+#include <libernt/version.rc>
+
+#include <libernt/manifest_exe.rc>
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+
+IDI_STRING ICON "res/string.ico"
+IDI_BIN ICON "res/bin.ico"
+IDI_REGEDIT ICON "res/regedit.ico"
+IDI_REGFILE ICON "res/regfile.ico"
+IDI_ARROW ICON "res/arrow.ico"
+
+MENUGLYPHS RCDATA
+BEGIN
+    ID_REGISTRY_IMPORTREGISTRYFILE, "arrow_import_16_regular\0",
+    ID_REGISTRY_EXPORTREGISTRYFILE, "arrow_export_ltr_20_regular\0",
+    ID_REGISTRY_LOADHIVE, "folder_open_16_regular\0",
+    ID_REGISTRY_UNLOADHIVE, "arrow_eject_20_regular\0",
+    ID_REGISTRY_CONNECTNETWORKREGISTRY, "plug_connected_20_regular\0",
+    ID_REGISTRY_DISCONNECTNETWORKREGISTRY, "plug_disconnected_16_regular\0",
+    ID_REGISTRY_PRINT, "print_16_regular\0",
+    ID_REGISTRY_EXIT, "arrow_exit_20_regular\0",
+    ID_EDIT_MODIFY, "edit_16_regular\0",
+    ID_EDIT_MODIFY_BIN, "code_20_regular\0",
+    ID_EDIT_NEW_KEY, "folder_add_16_regular\0",
+    ID_EDIT_NEW_STRINGVALUE, "text_font_16_regular\0",
+    ID_EDIT_NEW_BINARYVALUE, "code_20_regular\0",
+    ID_EDIT_NEW_DWORDVALUE, "number_symbol_16_regular\0",
+    ID_EDIT_NEW_MULTISTRINGVALUE, "text_bullet_list_ltr_16_regular\0",
+    ID_EDIT_NEW_EXPANDABLESTRINGVALUE, "text_expand_16_regular\0",
+    ID_EDIT_PERMISSIONS, "lock_closed_16_regular\0",
+    ID_EDIT_DELETE, "delete_16_regular\0",
+    ID_EDIT_RENAME, "rename_16_regular\0",
+    ID_EDIT_COPYKEYNAME, "copy_16_regular\0",
+    ID_EDIT_FIND, "search_16_regular\0",
+    ID_EDIT_FINDNEXT, "document_search_16_regular\0",
+    ID_VIEW_STATUSBAR, "panel_bottom_20_regular\0",
+    ID_VIEW_SPLIT, "panel_left_16_regular\0",
+    ID_VIEW_REFRESH, "arrow_clockwise_16_regular\0",
+    ID_FAVOURITES_ADDTOFAVOURITES, "star_add_16_regular\0",
+    ID_FAVOURITES_REMOVEFAVOURITE, "star_16_regular\0",
+    ID_HELP_HELPTOPICS, "question_circle_16_regular\0",
+    ID_HELP_ABOUT, "info_16_regular\0",
+    ID_TREE_EXPANDBRANCH, "chevron_right_16_regular\0",
+    ID_TREE_COLLAPSEBRANCH, "chevron_down_12_regular\0",
+    ID_TREE_DELETE, "delete_16_regular\0",
+    ID_TREE_RENAME, "rename_16_regular\0",
+    ID_TREE_EXPORT, "arrow_export_ltr_20_regular\0",
+    ID_TREE_PERMISSIONS, "lock_closed_16_regular\0",
+    ID_HEXEDIT_CUT, "cut_16_regular\0",
+    ID_HEXEDIT_COPY, "copy_16_regular\0",
+    ID_HEXEDIT_PASTE, "clipboard_paste_16_regular\0",
+    ID_HEXEDIT_DELETE, "delete_16_regular\0",
+    ID_HEXEDIT_SELECT_ALL, "select_all_on_16_regular\0",
+    ID_EDIT_NEW_KEY, ">add_circle_16_regular\0",
+    32878, "arrow_right_16_regular\0",
+    32879, "arrow_right_16_regular\0",
+    32880, "arrow_right_16_regular\0",
+    32881, "arrow_right_16_regular\0",
+    32882, "arrow_right_16_regular\0",
+    32883, "arrow_right_16_regular\0",
+    32884, "arrow_right_16_regular\0",
+    32885, "arrow_right_16_regular\0",
+    32886, "arrow_right_16_regular\0",
+    32887, "arrow_right_16_regular\0"
+END
+
+/* UTF-8 */
+#pragma code_page(65001)
+
+#ifdef LANGUAGE_BG_BG
+    #include "lang/bg-BG.rc"
+#endif
+#ifdef LANGUAGE_CS_CZ
+    #include "lang/cs-CZ.rc"
+#endif
+#ifdef LANGUAGE_DE_DE
+    #include "lang/de-DE.rc"
+#endif
+#ifdef LANGUAGE_EL_GR
+    #include "lang/el-GR.rc"
+#endif
+#ifdef LANGUAGE_EN_US
+    #include "lang/en-US.rc"
+#endif
+#ifdef LANGUAGE_ES_ES
+    #include "lang/es-ES.rc"
+#endif
+#ifdef LANGUAGE_FR_FR
+    #include "lang/fr-FR.rc"
+#endif
+#ifdef LANGUAGE_HE_IL
+    #include "lang/he-IL.rc"
+#endif
+#ifdef LANGUAGE_HU_HU
+    #include "lang/hu-HU.rc"
+#endif
+#ifdef LANGUAGE_ID_ID
+    #include "lang/id-ID.rc"
+#endif
+#ifdef LANGUAGE_IT_IT
+    #include "lang/it-IT.rc"
+#endif
+#ifdef LANGUAGE_JA_JP
+    #include "lang/ja-JP.rc"
+#endif
+#ifdef LANGUAGE_KO_KR
+    #include "lang/ko-KR.rc"
+#endif
+#ifdef LANGUAGE_NL_NL
+    #include "lang/nl-NL.rc"
+#endif
+#ifdef LANGUAGE_NB_NO
+    #include "lang/no-NO.rc"
+#endif
+#ifdef LANGUAGE_PL_PL
+    #include "lang/pl-PL.rc"
+#endif
+#ifdef LANGUAGE_PT_BR
+    #include "lang/pt-BR.rc"
+#endif
+#ifdef LANGUAGE_PT_PT
+    #include "lang/pt-PT.rc"
+#endif
+#ifdef LANGUAGE_RO_RO
+    #include "lang/ro-RO.rc"
+#endif
+#ifdef LANGUAGE_RU_RU
+    #include "lang/ru-RU.rc"
+#endif
+#ifdef LANGUAGE_SL_SI
+    #include "lang/sl-SI.rc"
+#endif
+#ifdef LANGUAGE_SK_SK
+    #include "lang/sk-SK.rc"
+#endif
+#ifdef LANGUAGE_SQ_AL
+    #include "lang/sq-AL.rc"
+#endif
+#ifdef LANGUAGE_SV_SE
+    #include "lang/sv-SE.rc"
+#endif
+#ifdef LANGUAGE_TH_TH
+    #include "lang/th-TH.rc"
+#endif
+#ifdef LANGUAGE_TR_TR
+    #include "lang/tr-TR.rc"
+#endif
+#ifdef LANGUAGE_UK_UA
+    #include "lang/uk-UA.rc"
+#endif
+#ifdef LANGUAGE_ZH_CN
+    #include "lang/zh-CN.rc"
+#endif
+#ifdef LANGUAGE_ZH_HK
+    #include "lang/zh-HK.rc"
+#endif
+#ifdef LANGUAGE_ZH_TW
+    #include "lang/zh-TW.rc"
+#endif

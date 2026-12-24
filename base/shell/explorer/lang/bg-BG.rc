@@ -1,0 +1,82 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Bulgarian resource file
+ * TRANSLATORS: Copyright 2007 S. Stanev (CCTAHEB) <sstpr@narod.ru>
+ *              Copyright 2022 Nikolay Dimitrov <delphipro@gmail.com>
+ */
+
+LANGUAGE LANG_BULGARIAN, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "&Настройка на Дата и час", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "Каскадни прозорци", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "Плочки по хоризонтала", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "Плочки по вертикала", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "&Визуализирай работния плот", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "&Назад", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "Диспечер на задачите", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "&Заключване на лентата със задачите", ID_LOCKTASKBAR
+        MENUITEM "С&войства", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "&Приложения", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(Празно)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Любими", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(Празно)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "&Документи", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(Празно)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "На&стройки", IDM_SETTINGS
+        BEGIN
+            MENUITEM "На&стройки", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "&Контролен панел", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "&Сигурност...", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Мрежови връзки", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Принтери и факсове", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "&Лента със задачите и бутон „Старт“", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "&Търсене", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Помощ и поддръжка", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Изпълнение...", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "&Съгласуване", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Изход %s...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Откачане...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "От&гнездване на компютъра", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "&Изключване...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "Старт"
+    IDS_STARTUP_ERROR "Системата не може да стартира Explorer, защото регистърът е повреден или недостъпен."
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "&Покажи отворените прозорци"
+    IDS_TRAYWND_UNDO_CASCADE "&Undo Cascade"
+    IDS_TRAYWND_UNDO_TILE "&Undo Tile"
+    IDS_TRAYDESKBTN_TOOLTIP "Show Desktop/Windows"
+END

@@ -1,0 +1,122 @@
+/*
+ * PROJECT:     ReactOS Explorer
+ * LICENSE:     LGPL-2.1-or-later (https://spdx.org/licenses/LGPL-2.1-or-later)
+ * PURPOSE:     Japanese resource file
+ * TRANSLATORS: Copyright 2009 pcds90net <ds200xnet-ros@yahoo.co.jp>
+ *              Copyright 2009 Tomoya Kitagawa <jptomoya@yahoo.co.jp>
+ *              Copyright 2017-2025 Katayama Hirofumi MZ <katayama.hirofumi.mz@gmail.com>
+ */
+
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+
+IDM_TRAYWND MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM SEPARATOR
+        MENUITEM "現在日時の修正(&A)", ID_SHELL_CMD_ADJUST_DAT
+        MENUITEM SEPARATOR
+        MENUITEM "重ねて表示(&S)", ID_SHELL_CMD_CASCADE_WND
+        MENUITEM "ウィンドウを上下に並べて表示(&H)", ID_SHELL_CMD_TILE_WND_H
+        MENUITEM "ウィンドウを左右に並べて表示(&E)", ID_SHELL_CMD_TILE_WND_V
+        MENUITEM "デスクトップの表示(&S)", ID_SHELL_CMD_SHOW_DESKTOP
+        MENUITEM "元に戻す(&U)", ID_SHELL_CMD_UNDO_ACTION
+        MENUITEM SEPARATOR
+        MENUITEM "タスク マネージャー", ID_SHELL_CMD_OPEN_TASKMGR
+        MENUITEM SEPARATOR
+        MENUITEM "タスク バーを固定する(&L)", ID_LOCKTASKBAR
+        MENUITEM "プロパティ(&R)", ID_SHELL_CMD_PROPERTIES
+    END
+END
+
+IDM_STARTMENU MENUEX
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM "", -1, MFT_SEPARATOR
+        POPUP "プログラム(&P)", IDM_PROGRAMS
+        BEGIN
+            MENUITEM "(なし)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "お気に入り(F&)", IDM_FAVORITES
+        BEGIN
+            MENUITEM "(なし)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "最近使ったファイル(&D)", IDM_DOCUMENTS
+        BEGIN
+            MENUITEM "(なし)", -1, MFT_STRING, MFS_GRAYED
+        END
+        POPUP "設定(&S)", IDM_SETTINGS
+        BEGIN
+            MENUITEM "設定(&S)", IDM_SETTINGSAPP, MFT_STRING, MFS_DEFAULT
+            MENUITEM "コントロール パネル(&C)", IDM_CONTROLPANEL, MFT_STRING, MFS_GRAYED
+            MENUITEM "", -1, MFT_SEPARATOR
+            MENUITEM "セキュリティ(&S)", IDM_SECURITY, MFT_STRING, MFS_ENABLED
+            MENUITEM "ネットワーク接続(&N)", IDM_NETWORKCONNECTIONS, MFT_STRING, MFS_ENABLED
+            MENUITEM "プリンターとFAX(&P)", IDM_PRINTERSANDFAXES, MFT_STRING, MFS_ENABLED
+            MENUITEM "タスク バーと [スタート] メニュー(&)", IDM_TASKBARANDSTARTMENU, MFT_STRING, MFS_ENABLED
+        END
+        MENUITEM "検索(&C)", IDM_SEARCH, MFT_STRING, MFS_ENABLED
+        MENUITEM "ヘルプとサポート(&H)", IDM_HELPANDSUPPORT, MFT_STRING, MFS_ENABLED
+        MENUITEM "ファイル名を指定して実行(&R)", IDM_RUN, MFT_STRING, MFS_ENABLED
+        MENUITEM "", 450, MFT_SEPARATOR, MFS_ENABLED
+        MENUITEM "同期(&Y)", IDM_SYNCHRONIZE, MFT_STRING, MFS_ENABLED
+        MENUITEM "%s のログオフ(&)...", IDM_LOGOFF, MFT_STRING, MFS_ENABLED
+        MENUITEM "切断(&I)...", IDM_DISCONNECT, MFT_STRING, MFS_ENABLED
+        MENUITEM "コンピューターのロック(&E)", IDM_UNDOCKCOMPUTER, MFT_STRING, MFS_ENABLED
+        MENUITEM "シャットダウン(&U)...", IDM_SHUTDOWN, MFT_STRING, MFS_ENABLED
+    END
+END
+
+STRINGTABLE
+BEGIN
+    IDS_START "スタート"
+    IDS_STARTUP_ERROR "システムは、エクスプローラーを起動できません。レジストリが壊れているか、利用不可だからです。"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_RESTORE_ALL "開いているウィンドウを表示(&S)"
+    IDS_TRAYWND_UNDO_CASCADE "「重ねて表示」を元に戻す(&U)"
+    IDS_TRAYWND_UNDO_TILE "「ウィンドウを並べて表示」を元に戻す(&U)"
+    IDS_TRAYDESKBTN_TOOLTIP "デスクトップ / ウィンドウを表示"
+    IDS_TRAYCHEVRON_TOOLTIP "隠れているインジケーターを表示します"
+    IDS_TRAYCLOCK_NEWNOTIFICATION "%u 件の新しい通知"
+    IDS_TRAYCLOCK_NEWNOTIFICATIONS "%u 件の新しい通知"
+    IDS_TRAYQUICKSETTINGS_TOOLTIP "クイック設定"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_SM2_SHUTDOWN "シャットダウン"
+    IDS_SM2_RESTART "再起動"
+    IDS_SM2_LOGOFF "ログオフ"
+    IDS_SM2_LOCK "ロック"
+    IDS_SM2_SLEEP "スリープ"
+    IDS_SM2_HIBERNATE "休止状態"
+    IDS_SM2_ERROR "操作を完了できませんでした (エラー %lu)。"
+    IDS_SM2_DOCUMENTS "ドキュメント"
+    IDS_SM2_PICTURES "ピクチャ"
+    IDS_SM2_MUSIC "ミュージック"
+    IDS_SM2_GAMES "ゲーム"
+    IDS_SM2_COMPUTER "コンピューター"
+    IDS_SM2_SETTINGS "設定"
+    IDS_SM2_DEVICES "デバイス"
+    IDS_SM2_ASSIST "ネットワーク アシスタンス"
+    IDS_SM2_ALLPROGRAMS "すべてのプログラム"
+    IDS_SM2_BACK "戻る"
+    IDS_SM2_NOMATCH "検索条件に一致する項目はありません。"
+    IDS_SM2_RENAME "名前の変更"
+    IDS_SM2_RENAME_FAILED "項目の名前を変更できませんでした。"
+    IDS_SM2_REMOVE "一覧から削除"
+    IDS_SM2_PIN "スタートにピン留めする"
+    IDS_SM2_UNPIN "スタートからピン留めを外す"
+    IDS_SM2_MOVELEFT "左へ移動"
+    IDS_SM2_MOVERIGHT "右へ移動"
+    IDS_SM2_SEARCH "プログラムとファイルの検索"
+    IDS_SM2_APPS "アプリ"
+    IDS_SM2_RECENTFILES "最近使ったファイル"
+    IDS_SM2_PLACES "場所"
+    IDS_SM2_NOFILES "最近使ったファイルはありません"
+    IDS_SM2_MORE "More"
+END
